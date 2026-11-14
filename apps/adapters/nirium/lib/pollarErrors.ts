@@ -56,6 +56,18 @@ const PATTERNS: { test: RegExp; code: string; cause: string; fix: string }[] = [
     cause: "This wallet needs recovery set up before it can sign.",
     fix: "Set up wallet recovery first, then retry the payment.",
   },
+  // Not a Pollar SDK code - nirium-pollar-adapter's own x402Fetch wrapper
+  // throws this (matching /fetch|networkerror|load failed/i) when the
+  // browser can't even reach Nirium's endpoint, most often a CORS origin
+  // that isn't on the agent's allowlist yet. Caught here, rather than
+  // shown verbatim, mainly so the label reads as a category instead of an
+  // official code.
+  {
+    test: /failed to fetch|networkerror|load failed/i,
+    code: "Network unreachable",
+    cause: "The browser could not reach Nirium's endpoint - often a CORS origin the agent hasn't allowed yet.",
+    fix: "Confirm this site's origin is on the agent's ALLOWED_ORIGINS, then retry.",
+  },
 ];
 
 export function classifyPollarError(message: string): PollarErrorGuidance | null {
