@@ -11,7 +11,7 @@ export function BrandHeader({ size = 30 }: { size?: number }) {
   return (
     <div className="flex shrink-0 items-center gap-2">
       <Image
-        src="/nirium-logo.png"
+        src="/nirium-logo.svg"
         alt="Nirium"
         width={size}
         height={size}
